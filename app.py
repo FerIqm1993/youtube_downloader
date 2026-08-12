@@ -30,7 +30,8 @@ st.title("YouTube Playlist Downloader 📹")
 st.markdown("Descarga listas de reproducción completas de YouTube de manera sencilla. Perfecto para desplegar en Streamlit Cloud.")
 
 url = st.text_input("Ingresa la URL de la lista de reproducción:", placeholder="https://www.youtube.com/playlist?list=...")
-audio_only = st.checkbox("Descargar solo audio (MP3)")
+formato_descarga = st.radio("Selecciona el formato de descarga:", ["Video (MP4)", "Solo Audio (MP3)"], horizontal=True)
+audio_only = formato_descarga == "Solo Audio (MP3)"
 
 if st.button("Procesar y Descargar"):
     if not url:
